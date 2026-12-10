@@ -1,5 +1,6 @@
 import pygame
 import sys
+import random
 WIDTH, HEIGHT = 600, 600
 CELL_SIZE = 20
 COLS, ROWS = WIDTH // CELL_SIZE, HEIGHT // CELL_SIZE
@@ -11,7 +12,8 @@ def main():
     clock = pygame.time.Clock()
     running = True
     snake = [(10, 10), (10, 9), (10, 8)]
-    direction = (0, 1)  # Initial direction: moving down
+    direction = (0, 1) 
+    apple = (random.randint(0, COLS - 1), random.randint(0, ROWS - 1))  # Initial apple position
     # head_x, head_y = WIDTH // 2, HEIGHT // 2
     # speed = 4
     # radius = 10
@@ -30,6 +32,7 @@ def main():
                     direction = (-1, 0)
                 elif event.key == pygame.K_RIGHT and direction != (-1,0):
                     direction = (1, 0)
+
         head_x, head_y = snake[0]
         new_head = (head_x + direction[0], head_y + direction[1])
 
@@ -37,16 +40,23 @@ def main():
             running = False
         else:
             snake.insert(0, new_head)
-            snake.pop() 
 
+            if new_head == apple:
+                while apple in snake:    
+                    apple = (random.randint(0, COLS - 1), random.randint(0, ROWS - 1))
+            else:
+                snake.pop() 
+            
         screen.fill((0, 0, 0))
 
         for segment in snake:
             x = segment[0] * CELL_SIZE + CELL_SIZE // 2
             y = segment[1] * CELL_SIZE + CELL_SIZE // 2
-            pygame.draw.circle(screen, (255, 20, 147), (x, y), CELL_SIZE // 2 - 1)  # Draw the snake segment
+            pygame.draw.circle(screen, (0, 210, 0), (x, y), CELL_SIZE // 2)  # Draw the snake segment
+            pygame.draw.circle(screen, (255, 0, 0), (apple[0] * CELL_SIZE + CELL_SIZE // 2, apple[1] * CELL_SIZE + CELL_SIZE // 2), CELL_SIZE // 2 - 1)  
+
         pygame.display.flip()  
-        clock.tick(10)  # Limit the frame rate to 60 FPS
+        clock.tick(10)  # Limit the frame rate to 10 FPS
 
 
 if __name__ == "__main__":
