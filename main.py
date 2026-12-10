@@ -36,7 +36,16 @@ def main():
         head_x, head_y = snake[0]
         new_head = (head_x + direction[0], head_y + direction[1])
 
-        if not (0 <= new_head[0] < COLS and 0 <= new_head[1] < ROWS):
+        if new_head[0] >= COLS:
+             new_head[0] = 0
+        elif new_head[0] < 0:
+             new_head[0] = COLS - 1
+        if new_head[1] >= ROWS:
+            new_head[1] = 0
+        elif new_head[1] < 0:
+            new_head[1] = ROWS - 1
+
+        if new_head in snake:
             running = False
         else:
             snake.insert(0, new_head)
