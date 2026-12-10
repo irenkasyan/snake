@@ -10,14 +10,12 @@ def main():
     pygame.display.set_caption("Snake")
 
     clock = pygame.time.Clock()
+    font = pygame.font.SysFont(None, 36)
     running = True
+    score = 0    
     snake = [(10, 10), (10, 9), (10, 8)]
     direction = (0, 1) 
-    apple = (random.randint(0, COLS - 1), random.randint(0, ROWS - 1))  # Initial apple position
-    # head_x, head_y = WIDTH // 2, HEIGHT // 2
-    # speed = 4
-    # radius = 10
-    # velocity_x, velocity_y = speed, 0
+    apple = (random.randint(0, COLS - 1), random.randint(0, ROWS - 1))  
 
     while running:
         for event in pygame.event.get():
@@ -34,23 +32,16 @@ def main():
                     direction = (1, 0)
 
         head_x, head_y = snake[0]
-        new_head = (head_x + direction[0], head_y + direction[1])
+        new_head = (head_x + direction[0] % COLS, head_y + direction[1] % ROWS)
 
-        if new_head[0] >= COLS:
-             new_head[0] = 0
-        elif new_head[0] < 0:
-             new_head[0] = COLS - 1
-        if new_head[1] >= ROWS:
-            new_head[1] = 0
-        elif new_head[1] < 0:
-            new_head[1] = ROWS - 1
-
-        if new_head in snake:
+        
+        if new_head in snake[:-1] or (new_head == snake[-1] and new_head != apple):
             running = False
         else:
             snake.insert(0, new_head)
 
             if new_head == apple:
+                score += 1
                 while apple in snake:    
                     apple = (random.randint(0, COLS - 1), random.randint(0, ROWS - 1))
             else:
@@ -61,11 +52,11 @@ def main():
         for segment in snake:
             x = segment[0] * CELL_SIZE + CELL_SIZE // 2
             y = segment[1] * CELL_SIZE + CELL_SIZE // 2
-            pygame.draw.circle(screen, (0, 210, 0), (x, y), CELL_SIZE // 2)  # Draw the snake segment
-            pygame.draw.circle(screen, (255, 0, 0), (apple[0] * CELL_SIZE + CELL_SIZE // 2, apple[1] * CELL_SIZE + CELL_SIZE // 2), CELL_SIZE // 2 - 1)  
+            pygame.draw.circle(screen, (0, 210, 0), (x, y), CELL_SIZE // 2)  
 
+        pygame.draw.circle(screen, (255, 0, 0), (apple[0] * CELL_SIZE + CELL_SIZE // 2, apple[1] * CELL_SIZE + CELL_SIZE // 2), CELL_SIZE // 2 - 1)  
         pygame.display.flip()  
-        clock.tick(10)  # Limit the frame rate to 10 FPS
+        clock.tick(10)  
 
 
 if __name__ == "__main__":
